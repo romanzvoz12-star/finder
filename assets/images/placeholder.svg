@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Заглушка фотографії знахідки">
+  <rect width="800" height="600" fill="#e8efea"/>
+  <rect x="260" y="190" width="280" height="220" rx="32" fill="#cbd9cf"/>
+  <path d="M320 320l55-55 43 43 42-42 75 75H265z" fill="#91a99a"/>
+  <circle cx="500" cy="260" r="28" fill="#91a99a"/>
+  <text x="400" y="465" text-anchor="middle" fill="#52675a" font-family="Arial, sans-serif" font-size="28">Знахідка</text>
+</svg>
