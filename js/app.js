@@ -15,6 +15,7 @@
       mainNavigation: "Main navigation",
       catalogNav: "Catalog",
       addFindingNav: "Add an item",
+      lostReportNav: "Report a loss",
       claimsNav: "Demo review",
       catalogEyebrow: "School central catalog",
       catalogTitle: "Find a lost item",
@@ -81,6 +82,39 @@
       otherTimePlaceholder: "For example: 10:30 a.m. in the hallway",
       photoLabel: "Photo of the item *",
       photoNotice: "JPEG, PNG, or WebP, up to 5 MB. The photo is stored locally only in demo mode.",
+      finderFirstNameLabel: "Finder first name *",
+      finderLastNameLabel: "Finder last name *",
+      finderClassLabel: "Finder class *",
+      finderFirstNamePlaceholder: "For example: Alex",
+      finderLastNamePlaceholder: "For example: Smith",
+      finderClassPlaceholder: "For example: 7-A",
+      foundBy: "Found by",
+      lostReportEyebrow: "Lost item report",
+      lostReportTitle: "Report a lost item",
+      lostTitleLabel: "Item name *",
+      lostPlaceLabel: "Where it was lost *",
+      lostDateLabel: "Date lost *",
+      lostPeriodLabel: "When it was lost *",
+      lostOtherTimeLabel: "Other lost time *",
+      lostOtherTimePlaceholder: "For example: 10:30 a.m. in the hallway",
+      ownerFirstNameLabel: "Owner first name *",
+      ownerLastNameLabel: "Owner last name *",
+      ownerClassLabel: "Owner class *",
+      lostPhotoLabel: "Photo or example *",
+      lostPhotoNotice: "JPEG, PNG, or WebP, up to 5 MB.",
+      sendLostReport: "Send lost item report",
+      lostReportsEyebrow: "Recent reports",
+      lostReportsTitle: "Submitted lost items",
+      duringBreak: "During break",
+      afterSchool: "After school",
+      noLostReports: "No lost item reports yet",
+      lostReportSent: "Lost item report submitted.",
+      lostReportOwner: "Owner:",
+      lostReportPlace: "Where lost:",
+      lostReportDate: "Date lost:"
+      ,
+      lostPhotoRequired: "Add a photo or example.",
+      saveLostReportError: "Could not save the lost item report."
       requiredField: "This field is required.",
       invalidField: "The field is filled incorrectly.",
       completeRequired: "Complete all required fields.",
@@ -117,6 +151,7 @@
       mainNavigation: "Основна навігація",
       catalogNav: "Каталог",
       addFindingNav: "Додати знахідку",
+      lostReportNav: "Повідомити про пропажу",
       claimsNav: "Демо-перевірка",
       catalogEyebrow: "Центральний каталог школи",
       catalogTitle: "Знайдіть загублену річ",
@@ -183,6 +218,39 @@
       otherTimePlaceholder: "Наприклад: о 10:30 у холі",
       photoLabel: "Фото знахідки *",
       photoNotice: "JPEG, PNG або WebP, до 5 МБ. Фото зберігається тільки локально в деморежимі.",
+      finderFirstNameLabel: "Ім’я знахідника *",
+      finderLastNameLabel: "Прізвище знахідника *",
+      finderClassLabel: "Клас знахідника *",
+      finderFirstNamePlaceholder: "Наприклад: Олексій",
+      finderLastNamePlaceholder: "Наприклад: Петренко",
+      finderClassPlaceholder: "Наприклад: 7-А",
+      foundBy: "Хто знайшов",
+      lostReportEyebrow: "Повідомлення про втрату",
+      lostReportTitle: "Повідомити про пропажу",
+      lostTitleLabel: "Назва речі *",
+      lostPlaceLabel: "Де загубили річ *",
+      lostDateLabel: "Дата пропажи *",
+      lostPeriodLabel: "Коли загубили річ *",
+      lostOtherTimeLabel: "Інший час пропажи *",
+      lostOtherTimePlaceholder: "Наприклад: о 10:30 у холі",
+      ownerFirstNameLabel: "Ім’я власника *",
+      ownerLastNameLabel: "Прізвище власника *",
+      ownerClassLabel: "Клас власника *",
+      lostPhotoLabel: "Фото або приклад речі *",
+      lostPhotoNotice: "JPEG, PNG або WebP, до 5 МБ.",
+      sendLostReport: "Надіслати повідомлення про пропажу",
+      lostReportsEyebrow: "Останні повідомлення",
+      lostReportsTitle: "Повідомлені про пропажу речі",
+      duringBreak: "На перерві",
+      afterSchool: "Після уроків",
+      noLostReports: "Повідомлень про пропажу ще немає",
+      lostReportSent: "Повідомлення про пропажу надіслано.",
+      lostReportOwner: "Власник:",
+      lostReportPlace: "Де загубили:",
+      lostReportDate: "Дата пропажи:"
+      ,
+      lostPhotoRequired: "Додайте фото або приклад речі.",
+      saveLostReportError: "Не вдалося зберегти повідомлення про пропажу."
       requiredField: "Це поле обов'язкове.",
       invalidField: "Поле заповнено некоректно.",
       completeRequired: "Заповніть усі обов'язкові поля.",
@@ -275,6 +343,15 @@
     findingOtherPeriod: document.getElementById("finding-other-period"),
     findingPhoto: document.getElementById("finding-photo"),
     findingPhotoPreview: document.getElementById("finding-photo-preview"),
+    lostReportForm: document.getElementById("lost-report-form"),
+    lostReportFormError: document.getElementById("lost-report-form-error"),
+    lostPeriod: document.getElementById("lost-period"),
+    lostOtherPeriodField: document.getElementById("lost-other-period-field"),
+    lostOtherPeriod: document.getElementById("lost-other-period"),
+    lostDate: document.getElementById("lost-date"),
+    lostPhoto: document.getElementById("lost-photo"),
+    lostPhotoPreview: document.getElementById("lost-photo-preview"),
+    lostReportsList: document.getElementById("lost-reports-list"),
     claimDialog: document.getElementById("claim-dialog"),
     closeClaimDialog: document.getElementById("close-claim-dialog"),
     claimForm: document.getElementById("claim-form"),
@@ -311,6 +388,16 @@
 
     elements.findingDate.min = formatDateForInput(oneMonthAgo);
     elements.findingDate.max = formatDateForInput(today);
+  }
+
+  function configureLostDateLimits() {
+    if (!elements.lostDate) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const oneMonthAgo = new Date(today);
+    oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+    elements.lostDate.min = formatDateForInput(oneMonthAgo);
+    elements.lostDate.max = formatDateForInput(today);
   }
 
   function showToast(message) {
@@ -367,10 +454,19 @@
     }
     if (elements.findingPeriod) {
       const periodLabels = currentLanguage === "uk"
-        ? ["Обрати час знахідки", "На перерві", "Між першим і другим уроком", "Між другим і третім уроком", "Між третім і четвертим уроком", "Між четвертим і п'ятим уроком", "Між п'ятим і шостим уроком", "Між шостим і сьомим уроком", "Між сьомим і восьмим уроком", "Після уроків", "Інший час"]
-        : ["Choose a time", "During break", "Between 1st and 2nd period", "Between 2nd and 3rd period", "Between 3rd and 4th period", "Between 4th and 5th period", "Between 5th and 6th period", "Between 6th and 7th period", "Between 7th and 8th period", "After school", "Other time"];
+        ? ["Обрати час знахідки", "На перерві", "1-2 уроки", "2-3 уроки", "3-4 уроки", "4-5 уроки", "5-6 уроки", "6-7 уроки", "7-8 уроки", "Після уроків", "Інший час"]
+        : ["Choose a time", "During break", "1-2 lessons", "2-3 lessons", "3-4 lessons", "4-5 lessons", "5-6 lessons", "6-7 lessons", "7-8 lessons", "After school", "Other time"];
       Array.from(elements.findingPeriod.options).forEach(function (option, index) {
         if (periodLabels[index]) option.textContent = periodLabels[index];
+      });
+    }
+
+    if (elements.lostPeriod) {
+      const lostPeriodLabels = currentLanguage === "uk"
+        ? ["Обрати час пропажи", "На перерві", "1-2 уроки", "2-3 уроки", "3-4 уроки", "4-5 уроки", "5-6 уроки", "6-7 уроки", "7-8 уроки", "Після уроків", "Інший час"]
+        : ["Choose a time", "During break", "1-2 lessons", "2-3 lessons", "3-4 lessons", "4-5 lessons", "5-6 lessons", "6-7 lessons", "7-8 lessons", "After school", "Other time"];
+      Array.from(elements.lostPeriod.options).forEach(function (option, index) {
+        if (lostPeriodLabels[index]) option.textContent = lostPeriodLabels[index];
       });
     }
 
@@ -379,6 +475,7 @@
       renderClaims();
       renderArchive();
     }
+    renderLostReports();
   }
 
   function showView(viewName) {
@@ -398,6 +495,9 @@
     if (viewName === "claims") {
       renderClaims();
       renderArchive();
+    }
+    if (viewName === "lost-report") {
+      renderLostReports();
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -517,25 +617,31 @@
       '  <h1 id="finding-title">', catalog.escapeText(finding.title), '</h1>',
       '  <p>', catalog.escapeText(finding.description), '</p>',
       '  <dl class="detail-meta">',
-      '    <div><dt>Where found</dt><dd>',
+      '    <div><dt>', t("foundBy"), '</dt><dd>',
+      catalog.escapeText([finding.finderFirstName, finding.finderLastName].filter(Boolean).join(" ") || (currentLanguage === "uk" ? "Не вказано" : "Not specified")),
+      '</dd></div>',
+      '    <div><dt>', t("finderClassLabel").replace(" *", ""), '</dt><dd>',
+      catalog.escapeText(finding.finderClass || (currentLanguage === "uk" ? "Не вказано" : "Not specified")),
+      '</dd></div>',
+      '    <div><dt>', t("whereFound"), '</dt><dd>',
       catalog.escapeText(finding.place),
       '</dd></div>',
-      '    <div><dt>Date found</dt><dd>',
+      '    <div><dt>', t("dateFound"), '</dt><dd>',
       catalog.escapeText(catalog.formatDate(finding.foundDate)),
       '</dd></div>',
-      '    <div><dt>When found</dt><dd>',
-      catalog.escapeText(finding.foundPeriod || "Time not specified"),
+      '    <div><dt>', t("whenFound"), '</dt><dd>',
+      catalog.escapeText(finding.foundPeriod || (currentLanguage === "uk" ? "Час не вказано" : "Time not specified")),
       '</dd></div>',
-      '    <div><dt>Shift</dt><dd>',
-      catalog.escapeText(finding.foundShift || "Not specified"),
+      '    <div><dt>', t("shift"), '</dt><dd>',
+      catalog.escapeText(finding.foundShift || (currentLanguage === "uk" ? "Не вказано" : "Not specified")),
       '</dd></div>',
       '  </dl>',
       '  <p><span class="', catalog.statusClass(finding.status), '">',
       catalog.escapeText(statusText(finding.status)),
       '</span></p>',
       finding.status === "available"
-        ? '  <button class="button button-primary" type="button" data-open-claim="' + catalog.escapeText(finding.id) + '">Submit a request</button>'
-        : '  <p>This item is already marked as returned.</p>',
+        ? '  <button class="button button-primary" type="button" data-open-claim="' + catalog.escapeText(finding.id) + '">' + t("submitRequest") + '</button>'
+        : '  <p>' + t("alreadyReturned") + '</p>',
       '</div>'
     ].join("");
 
@@ -582,7 +688,7 @@
       }
     }
 
-    if (elements.findingPeriod && elements.findingPeriod.value === "Other time") {
+    if (elements.findingPeriod && elements.findingPeriod.value === "other") {
       if (!elements.findingOtherPeriod.value.trim()) {
         setFieldError(elements.findingOtherPeriod, "Specify the finding time.");
         valid = false;
@@ -609,7 +715,7 @@
   }
 
   function updateOtherPeriodField() {
-    const isOther = elements.findingPeriod && elements.findingPeriod.value === "Other time";
+    const isOther = elements.findingPeriod && elements.findingPeriod.value === "other";
     elements.otherPeriodField.hidden = !isOther;
 
     if (isOther) {
@@ -670,12 +776,16 @@
     const description = String(formData.get("description")).trim();
     const category = String(formData.get("category")).toLowerCase();
     const place = String(formData.get("place")).trim();
+    const finderFirstName = String(formData.get("finderFirstName")).trim();
+    const finderLastName = String(formData.get("finderLastName")).trim();
+    const finderClass = String(formData.get("finderClass")).trim();
     const foundDate = String(formData.get("foundDate"));
     const foundShift = String(formData.get("foundShift"));
     const selectedPeriod = String(formData.get("foundPeriod"));
-    const foundPeriod = selectedPeriod === "Other time"
+    const selectedPeriodOption = elements.findingPeriod.options[elements.findingPeriod.selectedIndex];
+    const foundPeriod = selectedPeriod === "other"
       ? String(formData.get("otherFoundPeriod")).trim()
-      : selectedPeriod;
+      : selectedPeriodOption.textContent;
     const photoFile = elements.findingPhoto.files[0];
 
     const findings = storage.getFindings();
@@ -685,6 +795,9 @@
       description: description,
       category: category,
       place: place,
+      finderFirstName: finderFirstName,
+      finderLastName: finderLastName,
+      finderClass: finderClass,
       foundDate: foundDate,
       foundShift: foundShift,
       foundPeriod: foundPeriod,
@@ -909,7 +1022,7 @@
         return item.id === claim.findingId;
       });
       if (finding) {
-        finding.status = "Returned";
+        finding.status = "returned";
         finding.returnedAt = new Date().toISOString();
         storage.saveFindings(findings);
       }
@@ -920,6 +1033,148 @@
     renderArchive();
     renderFindings();
     showToast(t("statusUpdated"));
+  }
+
+  function updateLostOtherPeriodField() {
+    if (!elements.lostPeriod || !elements.lostOtherPeriodField) return;
+    const isOther = elements.lostPeriod.value === "other";
+    elements.lostOtherPeriodField.hidden = !isOther;
+    elements.lostOtherPeriod.required = isOther;
+    if (!isOther) {
+      elements.lostOtherPeriod.value = "";
+      elements.lostOtherPeriod.removeAttribute("aria-invalid");
+      elements.lostOtherPeriod.setCustomValidity("");
+    }
+  }
+
+  function updateLostPhotoPreview() {
+    if (!elements.lostPhoto || !elements.lostPhotoPreview) return;
+    const file = elements.lostPhoto.files[0];
+    if (!file) {
+      elements.lostPhotoPreview.hidden = true;
+      elements.lostPhotoPreview.removeAttribute("src");
+      return;
+    }
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+      elements.lostPhotoPreview.hidden = true;
+      setFieldError(elements.lostPhoto, file.size > 5 * 1024 * 1024 ? t("photoSize") : t("photoType"));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function () {
+      elements.lostPhotoPreview.src = reader.result;
+      elements.lostPhotoPreview.hidden = false;
+      elements.lostPhoto.removeAttribute("aria-invalid");
+      elements.lostPhoto.setCustomValidity("");
+    };
+    reader.onerror = function () {
+      setFieldError(elements.lostPhoto, t("photoReadError"));
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderLostReports() {
+    if (!elements.lostReportsList) return;
+    const reports = storage.getLostReports();
+    if (!reports.length) {
+      elements.lostReportsList.innerHTML =
+        '<div class="empty-state"><h3>' + t("noLostReports") + '</h3></div>';
+      return;
+    }
+    elements.lostReportsList.innerHTML = reports.map(function (report) {
+      const period = report.lostPeriodOther || report.lostPeriod;
+      return [
+        '<article class="archive-card">',
+        '<img src="', catalog.escapeText(report.photo || "assets/images/placeholder.svg"), '" alt="',
+        catalog.escapeText(report.title), '">',
+        '<div class="archive-card-content">',
+        '<p class="eyebrow">', catalog.escapeText(categoryText(report.category)), '</p>',
+        '<h3>', catalog.escapeText(report.title), '</h3>',
+        '<p>', catalog.escapeText(report.description), '</p>',
+        '<p>', t("lostReportOwner"), ' ', catalog.escapeText(report.ownerFirstName + " " + report.ownerLastName), ' ', catalog.escapeText(report.ownerClass), '</p>',
+        '<p>', t("lostReportPlace"), ' ', catalog.escapeText(report.lostPlace), '</p>',
+        '<p>', t("lostReportDate"), ' ', catalog.escapeText(catalog.formatDate(report.lostDate)), '</p>',
+        '<p>', catalog.escapeText(period), '</p>',
+        '</div></article>'
+      ].join("");
+    }).join("");
+  }
+
+  function handleLostReportSubmit(event) {
+    event.preventDefault();
+    elements.lostReportFormError.textContent = "";
+    clearFieldErrors(elements.lostReportForm);
+
+    let valid = true;
+    elements.lostReportForm.querySelectorAll("[required]").forEach(function (field) {
+      if (!field.value.trim()) {
+        setFieldError(field, t("requiredField"));
+        valid = false;
+      }
+    });
+
+    if (elements.lostDate && elements.lostDate.value) {
+      const selectedDate = new Date(elements.lostDate.value + "T00:00:00");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const oneMonthAgo = new Date(today);
+      oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+      if (selectedDate < oneMonthAgo || selectedDate > today) {
+        setFieldError(elements.lostDate, t("dateRangeError"));
+        valid = false;
+      }
+    }
+
+    if (elements.lostPeriod.value === "other" && !elements.lostOtherPeriod.value.trim()) {
+      setFieldError(elements.lostOtherPeriod, t("requiredField"));
+      valid = false;
+    }
+
+    const photoFile = elements.lostPhoto.files[0];
+    if (!photoFile) {
+      setFieldError(elements.lostPhoto, t("lostPhotoRequired"));
+      valid = false;
+    } else if (!["image/jpeg", "image/png", "image/webp"].includes(photoFile.type) || photoFile.size > 5 * 1024 * 1024) {
+      valid = false;
+    }
+
+    if (!valid) {
+      elements.lostReportFormError.textContent = t("completeRequired");
+      const invalidField = elements.lostReportForm.querySelector('[aria-invalid="true"]');
+      if (invalidField) invalidField.focus();
+      return;
+    }
+
+    const formData = new FormData(elements.lostReportForm);
+    const periodOption = elements.lostPeriod.options[elements.lostPeriod.selectedIndex];
+    const report = {
+      id: "lost-" + Date.now(),
+      title: String(formData.get("title")).trim(),
+      category: String(formData.get("category")),
+      description: String(formData.get("description")).trim(),
+      lostPlace: String(formData.get("lostPlace")).trim(),
+      lostDate: String(formData.get("lostDate")),
+      lostPeriod: periodOption.textContent,
+      lostPeriodOther: String(formData.get("lostOtherPeriod")).trim(),
+      ownerFirstName: String(formData.get("ownerFirstName")).trim(),
+      ownerLastName: String(formData.get("ownerLastName")).trim(),
+      ownerClass: String(formData.get("ownerClass")).trim(),
+      photo: elements.lostPhotoPreview.src || "assets/images/placeholder.svg",
+      createdAt: new Date().toISOString()
+    };
+    const reports = storage.getLostReports();
+    reports.unshift(report);
+    if (!storage.saveLostReports(reports)) {
+      elements.lostReportFormError.textContent = t("saveLostReportError");
+      return;
+    }
+    elements.lostReportForm.reset();
+    updateLostOtherPeriodField();
+    elements.lostPhotoPreview.removeAttribute("src");
+    elements.lostPhotoPreview.hidden = true;
+    renderLostReports();
+    showToast(t("lostReportSent"));
   }
 
   function bindEvents() {
@@ -946,9 +1201,17 @@
 
     elements.findingPeriod.addEventListener("change", updateOtherPeriodField);
     elements.findingPhoto.addEventListener("change", updatePhotoPreview);
+    if (elements.lostPeriod) {
+      elements.lostPeriod.addEventListener("change", updateLostOtherPeriodField);
+    }
+    if (elements.lostPhoto) {
+      elements.lostPhoto.addEventListener("change", updateLostPhotoPreview);
+    }
     updateOtherPeriodField();
+    updateLostOtherPeriodField();
 
-    [elements.findingForm, elements.claimForm].forEach(function (form) {
+    [elements.findingForm, elements.claimForm, elements.lostReportForm].forEach(function (form) {
+      if (!form) return;
       form.querySelectorAll("input, select, textarea").forEach(function (field) {
         field.addEventListener("input", function () {
           if (field.value.trim()) {
@@ -1012,6 +1275,9 @@
     });
 
     elements.findingForm.addEventListener("submit", handleFindingSubmitCorrect);
+    if (elements.lostReportForm) {
+      elements.lostReportForm.addEventListener("submit", handleLostReportSubmit);
+    }
     elements.claimForm.addEventListener("submit", handleClaimSubmit);
 
     elements.closeClaimDialog.addEventListener("click", function () {
@@ -1030,8 +1296,10 @@
     const languageWasChosen = Boolean(localStorage.getItem(LANGUAGE_KEY));
     applyLanguage(currentLanguage);
     configureFindingDateLimits();
+    configureLostDateLimits();
     bindEvents();
     renderFindings();
+    renderLostReports();
     showView("catalog");
     if (!languageWasChosen && elements.languageDialog) {
       if (typeof elements.languageDialog.showModal === "function") {

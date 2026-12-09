@@ -34,6 +34,7 @@
       <nav aria-label="Main navigation" data-i18n-aria="mainNavigation">
         <button class="nav-button is-active" type="button" data-view="catalog" data-i18n="catalogNav">Catalog</button>
         <button class="nav-button" type="button" data-view="add-finding" data-i18n="addFindingNav">Add an item</button>
+        <button class="nav-button" type="button" data-view="lost-report" data-i18n="lostReportNav">Report a loss</button>
         <button class="nav-button" type="button" data-view="claims" data-i18n="claimsNav">Demo review</button>
       </nav>
       <label class="language-switch">
@@ -104,6 +105,97 @@
       <article id="finding-detail" class="finding-detail"></article>
     </section>
 
+    <section id="lost-report-view" class="view" aria-labelledby="lost-report-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="lostReportEyebrow">Lost item report</p>
+          <h1 id="lost-report-title" data-i18n="lostReportTitle">Report a lost item</h1>
+        </div>
+      </div>
+
+      <form id="lost-report-form" class="form-card" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="lost-title" data-i18n="lostTitleLabel">Item name *</label>
+            <input id="lost-title" name="title" type="text" required maxlength="80">
+          </div>
+          <div class="form-field">
+            <label for="lost-category" data-i18n="categoryLabel">Category *</label>
+            <select id="lost-category" name="category" required>
+              <option value="" data-i18n="chooseCategory">Choose a category</option>
+              <option value="clothing" data-i18n="clothing">Clothing</option>
+              <option value="stationery" data-i18n="stationery">Stationery</option>
+              <option value="electronics" data-i18n="electronics">Electronics</option>
+              <option value="bottles" data-i18n="bottles">Bottles</option>
+              <option value="other" data-i18n="other">Other</option>
+            </select>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="lost-description" data-i18n="descriptionLabel">Description *</label>
+            <textarea id="lost-description" name="description" rows="4" required maxlength="500"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="lost-place" data-i18n="lostPlaceLabel">Where it was lost *</label>
+            <input id="lost-place" name="lostPlace" type="text" required maxlength="100">
+          </div>
+          <div class="form-field">
+            <label for="lost-date" data-i18n="lostDateLabel">Date lost *</label>
+            <input id="lost-date" name="lostDate" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="lost-period" data-i18n="lostPeriodLabel">When it was lost *</label>
+            <select id="lost-period" name="lostPeriod" required>
+              <option value="" data-i18n="chooseTime">Choose a time</option>
+              <option value="break" data-i18n="duringBreak">During break</option>
+              <option value="1-2">1-2 lessons</option>
+              <option value="2-3">2-3 lessons</option>
+              <option value="3-4">3-4 lessons</option>
+              <option value="4-5">4-5 lessons</option>
+              <option value="5-6">5-6 lessons</option>
+              <option value="6-7">6-7 lessons</option>
+              <option value="7-8">7-8 lessons</option>
+              <option value="after" data-i18n="afterSchool">After school</option>
+              <option value="other" data-i18n="otherTime">Other time</option>
+            </select>
+          </div>
+          <div id="lost-other-period-field" class="form-field form-field-wide" hidden>
+            <label for="lost-other-period" data-i18n="lostOtherTimeLabel">Other lost time *</label>
+            <input id="lost-other-period" name="lostOtherPeriod" type="text" maxlength="100" data-i18n-placeholder="lostOtherTimePlaceholder">
+          </div>
+          <div class="form-field">
+            <label for="owner-first-name" data-i18n="ownerFirstNameLabel">Owner first name *</label>
+            <input id="owner-first-name" name="ownerFirstName" type="text" required maxlength="50" autocomplete="given-name">
+          </div>
+          <div class="form-field">
+            <label for="owner-last-name" data-i18n="ownerLastNameLabel">Owner last name *</label>
+            <input id="owner-last-name" name="ownerLastName" type="text" required maxlength="50" autocomplete="family-name">
+          </div>
+          <div class="form-field">
+            <label for="owner-class" data-i18n="ownerClassLabel">Owner class *</label>
+            <input id="owner-class" name="ownerClass" type="text" required maxlength="20" placeholder="7-A">
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="lost-photo" data-i18n="lostPhotoLabel">Photo or example *</label>
+            <input id="lost-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+            <small data-i18n="lostPhotoNotice">JPEG, PNG, or WebP, up to 5 MB.</small>
+            <img id="lost-photo-preview" class="photo-preview" alt="" hidden>
+          </div>
+        </div>
+        <p id="lost-report-form-error" class="form-message" role="alert"></p>
+        <button class="button button-primary" type="submit" data-i18n="sendLostReport">Send lost item report</button>
+      </form>
+
+      <section class="archive-section" aria-labelledby="lost-reports-title">
+        <div class="archive-heading">
+          <div>
+            <p class="eyebrow" data-i18n="lostReportsEyebrow">Recent reports</p>
+            <h2 id="lost-reports-title" data-i18n="lostReportsTitle">Submitted lost items</h2>
+          </div>
+        </div>
+        <div id="lost-reports-list" class="archive-list" aria-live="polite"></div>
+      </section>
+    </section>
+
     <section id="add-finding-view" class="view" aria-labelledby="add-finding-title" hidden>
       <div class="section-heading">
         <div>
@@ -141,6 +233,21 @@
           </div>
 
           <div class="form-field">
+            <label for="finder-first-name" data-i18n="finderFirstNameLabel">Finder first name *</label>
+            <input id="finder-first-name" name="finderFirstName" type="text" required maxlength="50" autocomplete="given-name" placeholder="For example: Alex" data-i18n-placeholder="finderFirstNamePlaceholder">
+          </div>
+
+          <div class="form-field">
+            <label for="finder-last-name" data-i18n="finderLastNameLabel">Finder last name *</label>
+            <input id="finder-last-name" name="finderLastName" type="text" required maxlength="50" autocomplete="family-name" placeholder="For example: Smith" data-i18n-placeholder="finderLastNamePlaceholder">
+          </div>
+
+          <div class="form-field">
+            <label for="finder-class" data-i18n="finderClassLabel">Finder class *</label>
+            <input id="finder-class" name="finderClass" type="text" required maxlength="20" placeholder="For example: 7-A" data-i18n-placeholder="finderClassPlaceholder">
+          </div>
+
+          <div class="form-field">
             <label for="finding-place" data-i18n="placeLabel">Where it was found *</label>
             <input id="finding-place" name="place" type="text" required maxlength="100">
           </div>
@@ -163,16 +270,16 @@
             <label for="finding-period" data-i18n="periodLabel">When it was found *</label>
             <select id="finding-period" name="foundPeriod" required>
               <option value="" data-i18n="chooseTime">Choose a time</option>
-              <option value="During break">During break</option>
-              <option value="Between 1st and 2nd period">Between 1st and 2nd period</option>
-              <option value="Between 2nd and 3rd period">Between 2nd and 3rd period</option>
-              <option value="Between 3rd and 4th period">Between 3rd and 4th period</option>
-              <option value="Between 4th and 5th period">Between 4th and 5th period</option>
-              <option value="Between 5th and 6th period">Between 5th and 6th period</option>
-              <option value="Between 6th and 7th period">Between 6th and 7th period</option>
-              <option value="Between 7th and 8th period">Between 7th and 8th period</option>
-              <option value="After school">After school</option>
-              <option value="Other time" data-i18n="otherTime">Other time</option>
+              <option value="break">During break</option>
+              <option value="1-2">1-2 lessons</option>
+              <option value="2-3">2-3 lessons</option>
+              <option value="3-4">3-4 lessons</option>
+              <option value="4-5">4-5 lessons</option>
+              <option value="5-6">5-6 lessons</option>
+              <option value="6-7">6-7 lessons</option>
+              <option value="7-8">7-8 lessons</option>
+              <option value="after">After school</option>
+              <option value="other" data-i18n="otherTime">Other time</option>
             </select>
           </div>
 

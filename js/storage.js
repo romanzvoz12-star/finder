@@ -3,6 +3,7 @@
 
   const FINDINGS_KEY = "findback.findings.v1";
   const CLAIMS_KEY = "findback.claims.v1";
+  const LOST_REPORTS_KEY = "findback.lostReports.v1";
 
   const seedFindings = [
     {
@@ -112,6 +113,7 @@
   function ensureSeedData() {
     const findings = read(FINDINGS_KEY, null);
     const claims = read(CLAIMS_KEY, null);
+    const lostReports = read(LOST_REPORTS_KEY, null);
 
     if (!Array.isArray(findings)) {
       write(FINDINGS_KEY, seedFindings);
@@ -142,8 +144,6 @@
           finding.place_uk = seedFinding.place_uk;
           finding.foundShift_uk = seedFinding.foundShift_uk;
           finding.foundPeriod_uk = seedFinding.foundPeriod_uk;
-          finding.category = seedFinding.category;
-          finding.status = seedFinding.status;
         }
         return finding;
       });
@@ -152,6 +152,9 @@
     }
     if (!Array.isArray(claims)) {
       write(CLAIMS_KEY, []);
+    }
+    if (!Array.isArray(lostReports)) {
+      write(LOST_REPORTS_KEY, []);
     }
   }
 
@@ -172,8 +175,16 @@
     saveClaims: function (claims) {
       return write(CLAIMS_KEY, claims);
     },
+    getLostReports: function () {
+      ensureSeedData();
+      const reports = read(LOST_REPORTS_KEY, []);
+      return Array.isArray(reports) ? reports : [];
+    },
+    saveLostReports: function (reports) {
+      return write(LOST_REPORTS_KEY, reports);
+    },
     resetDemo: function () {
-      return write(FINDINGS_KEY, seedFindings) && write(CLAIMS_KEY, []);
+      return write(FINDINGS_KEY, seedFindings) && write(CLAIMS_KEY, []) && write(LOST_REPORTS_KEY, []);
     }
   };
 
