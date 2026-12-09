@@ -7,53 +7,85 @@
   const seedFindings = [
     {
       id: "finding-1",
-      title: "Сірі навушники",
-      description: "Бездротові навушники в синьому чохлі. На корпусі є невеликий слід подряпини.",
-      category: "Електроніка",
-      place: "Коридор біля кабінету 204",
+      title_en: "Gray headphones",
+      title_uk: "Сірі навушники",
+      title: "Gray headphones",
+      description_en: "Wireless headphones in a blue case. The casing has a small scratch.",
+      description_uk: "Бездротові навушники в синьому чохлі. На корпусі є невеликий слід подряпини.",
+      description: "Wireless headphones in a blue case. The casing has a small scratch.",
+      category: "electronics",
+      place_en: "Hallway near room 204",
+      place_uk: "Коридор біля кабінету 204",
+      place: "Hallway near room 204",
       foundDate: "2026-11-28",
-      foundShift: "1 зміна",
-      foundPeriod: "Між третім і четвертим уроком",
-      status: "Доступна",
+      foundShift: "1st shift",
+      foundShift_uk: "1 зміна",
+      foundPeriod: "Between 3rd and 4th period",
+      foundPeriod_uk: "Між третім і четвертим уроком",
+      status: "available",
       photo: "assets/images/headphones.jpg",
       icon: "🎧"
     },
     {
       id: "finding-2",
-      title: "Зелена пляшка",
-      description: "Пляшка з металевою кришкою та наклейкою у вигляді листка.",
-      category: "Пляшки",
-      place: "Роздягальня спортивної зали",
+      title_en: "Green bottle",
+      title_uk: "Зелена пляшка",
+      title: "Green bottle",
+      description_en: "Bottle with a metal lid and a leaf-shaped sticker.",
+      description_uk: "Пляшка з металевою кришкою та наклейкою у вигляді листка.",
+      description: "Bottle with a metal lid and a leaf-shaped sticker.",
+      category: "bottles",
+      place_en: "Sports hall changing room",
+      place_uk: "Роздягальня спортивної зали",
+      place: "Sports hall changing room",
       foundDate: "2026-12-02",
-      foundShift: "2 зміна",
-      foundPeriod: "Після уроків",
-      status: "Доступна",
+      foundShift: "2nd shift",
+      foundShift_uk: "2 зміна",
+      foundPeriod: "After school",
+      foundPeriod_uk: "Після уроків",
+      status: "available",
       photo: "assets/images/bottle.jpg",
       icon: "🧴"
     },
     {
       id: "finding-3",
-      title: "Синій пенал",
-      description: "Пенал із двома відділеннями. Всередині ручка, лінійка та три кольорові олівці.",
-      category: "Канцелярія",
-      place: "Кабінет 112",
+      title_en: "Blue pencil case",
+      title_uk: "Синій пенал",
+      title: "Blue pencil case",
+      description_en: "Pencil case with two compartments. It contains a pen, a ruler, and three colored pencils.",
+      description_uk: "Пенал із двома відділеннями. Всередині ручка, лінійка та три кольорові олівці.",
+      description: "Pencil case with two compartments. It contains a pen, a ruler, and three colored pencils.",
+      category: "stationery",
+      place_en: "Room 112",
+      place_uk: "Кабінет 112",
+      place: "Room 112",
       foundDate: "2026-12-04",
-      foundShift: "1 зміна",
-      foundPeriod: "На перерві",
-      status: "Доступна",
+      foundShift: "1st shift",
+      foundShift_uk: "1 зміна",
+      foundPeriod: "During break",
+      foundPeriod_uk: "На перерві",
+      status: "available",
       photo: "assets/images/stationery.jpg",
       icon: "✏️"
     },
     {
       id: "finding-4",
-      title: "Чорна куртка",
-      description: "Легка куртка із двома бічними кишенями. На внутрішній підкладці маленька світла бирка.",
-      category: "Одяг",
-      place: "Роздягальня першого поверху",
+      title_en: "Black jacket",
+      title_uk: "Чорна куртка",
+      title: "Black jacket",
+      description_en: "Light jacket with two side pockets. There is a small light-colored label on the inner lining.",
+      description_uk: "Легка куртка із двома бічними кишенями. На внутрішній підкладці маленька світла бирка.",
+      description: "Light jacket with two side pockets. There is a small light-colored label on the inner lining.",
+      category: "clothing",
+      place_en: "First-floor changing room",
+      place_uk: "Роздягальня першого поверху",
+      place: "First-floor changing room",
       foundDate: "2026-11-25",
-      foundShift: "1 зміна",
-      foundPeriod: "Між першим і другим уроком",
-      status: "Повернена",
+      foundShift: "1st shift",
+      foundShift_uk: "1 зміна",
+      foundPeriod: "Between 1st and 2nd period",
+      foundPeriod_uk: "Між першим і другим уроком",
+      status: "returned",
       photo: "assets/images/jacket.jpg",
       icon: "🧥"
     }
@@ -100,6 +132,18 @@
         }
         if (!finding.foundPeriod && seedFinding) {
           finding.foundPeriod = seedFinding.foundPeriod;
+        }
+        if (seedFinding) {
+          finding.title_en = seedFinding.title_en;
+          finding.title_uk = seedFinding.title_uk;
+          finding.description_en = seedFinding.description_en;
+          finding.description_uk = seedFinding.description_uk;
+          finding.place_en = seedFinding.place_en;
+          finding.place_uk = seedFinding.place_uk;
+          finding.foundShift_uk = seedFinding.foundShift_uk;
+          finding.foundPeriod_uk = seedFinding.foundPeriod_uk;
+          finding.category = seedFinding.category;
+          finding.status = seedFinding.status;
         }
         return finding;
       });

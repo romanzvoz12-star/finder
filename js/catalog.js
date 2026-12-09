@@ -3,7 +3,7 @@
 
   function normalizeText(value) {
     return String(value || "")
-      .toLocaleLowerCase("uk")
+      .toLocaleLowerCase()
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -19,13 +19,14 @@
 
   function formatDate(value) {
     if (!value) {
-      return "Дата не вказана";
+      return "Date not specified";
     }
     const date = new Date(value + "T00:00:00");
     if (Number.isNaN(date.getTime())) {
-      return "Дата не вказана";
+      return "Date not specified";
     }
-    return new Intl.DateTimeFormat("uk-UA", {
+    const language = localStorage.getItem("findback.language") === "uk" ? "uk-UA" : "en-US";
+    return new Intl.DateTimeFormat(language, {
       day: "numeric",
       month: "long",
       year: "numeric"
@@ -36,7 +37,7 @@
     const normalizedQuery = normalizeText(searchQuery);
 
     return findings.filter(function (finding) {
-      const matchesCategory = category === "Усі" || finding.category === category;
+      const matchesCategory = category === "all" || finding.category === category;
       if (!matchesCategory) {
         return false;
       }
@@ -56,7 +57,7 @@
   }
 
   function statusClass(status) {
-    return status === "Повернена" ? "status returned" : "status";
+    return status === "returned" ? "status returned" : "status";
   }
 
   window.FindBackCatalog = {

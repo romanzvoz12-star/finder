@@ -1,89 +1,85 @@
-# Концепція FindBack
+# FindBack Concept
 
-## 1. Загальна інформація
+## 1. General information
 
-**FindBack** — вебплатформа для пошуку загублених і повернення знайдених речей у межах однієї школи. Концепція першої версії — **FindBack Catalog**, централізований каталог опублікованих знахідок.
+FindBack is a web platform for searching for and returning lost and found items within a single school. The first implementation concept is **FindBack Catalog**, a centralized catalog of published findings.
 
-## 2. Мета створення платформи
+## 2. Purpose
 
-Мета FindBack — допомогти учням швидше знаходити загублені речі та повертати їх власникам. Платформа має зібрати відомості про знахідки в одному місці, щоб користувачам не доводилося шукати їх у різних чатах або покладатися лише на усні запитання.
+FindBack helps students find lost belongings faster and return them to their owners. It gathers finding information in one place so users do not need to search across different chats or rely only on verbal questions.
 
-## 3. Основна концепція FindBack Catalog
+## 3. FindBack Catalog concept
 
-FindBack Catalog зберігає опубліковані знахідки в спільному каталозі. Для кожної речі передбачено фотографію, опис та місце знахідки; також користувачам доступні назва, категорія, дата та статус речі.
+The catalog stores published findings in a shared collection. Each item can include a photo, description, location, name, category, date, and status.
 
-Користувач може переглядати каталог, шукати за назвою чи ключовими словами, застосовувати категорії та подати заявку на повернення речі. Відповідальна особа перевіряє заявку й організовує видачу.
+Users browse or search the catalog and submit return requests. A responsible person verifies each request and organizes handover.
 
-## 4. Як працюватиме платформа
+## 4. Platform flow
 
-1. У каталозі з’являється запис про знайдену річ із доступними відомостями та фотографією.
-2. Учень переглядає каталог або шукає річ за назвою, ключовими словами чи категорією.
-3. Якщо учень вважає, що знайшов свою річ, він подає заявку на її повернення.
-4. Відповідальна особа перевіряє заявку та організовує повернення.
-5. Статус речі показує, чи вона ще доступна, чи її вже повернули.
+1. A found item is added to the catalog with available details and a photo.
+2. A student browses or searches for the item.
+3. If the student believes the item is theirs, they submit a request.
+4. A responsible person verifies the request.
+5. The item status changes to returned after successful handover.
 
-Порядок створення запису про знахідку та відповідальний за це користувач у вихідному описі не визначені.
+The exact account permitted to create and publish findings is not yet defined.
 
-## 5. Основні користувачі та їхні ролі
+## 5. Primary users and roles
 
-| Користувач | Роль у концепції |
+| User | Role |
 |---|---|
-| Учні | Переглядають і шукають знахідки, подають заявки на повернення речей. |
-| Відповідальні за знахідки | Перевіряють заявки та організовують видачу речей. |
-| Учителі | Належать до цільової аудиторії; конкретні дії в платформі не визначені. |
-| Адміністрація школи | Належить до цільової аудиторії; конкретні дії в платформі не визначені. |
+| Students | Browse findings and submit return requests |
+| Findings coordinators | Review requests and organize handover |
+| Teachers | May help students; their exact platform permissions are not defined |
+| School administration | Oversees the process; exact platform permissions are not defined |
 
-Уточнення ролей учителів і адміністрації, а також те, чи можуть ці ролі збігатися з роллю відповідальної особи, залишаються відкритими.
+## 6. Use scenarios
 
-## 6. Основні сценарії використання
+### A student searches for a lost item
 
-### Учень шукає загублену річ
+The student opens the catalog, views photos and descriptions, or searches by name, keyword, and category.
 
-Учень відкриває каталог, переглядає фотографії й описи або шукає за назвою, ключовими словами та категорією. Інформація про місце й дату знахідки та статус допомагає зорієнтуватися, чи може потрібна річ бути в каталозі.
+### A student submits a return request
 
-### Учень подає заявку на повернення
+The student submits a request for a matching item. A responsible person checks the claim and organizes handover.
 
-Знайшовши схожу річ у каталозі, учень подає заявку. Відповідальна особа перевіряє її та організовує видачу. Каталог відображає актуальний статус речі.
+### A finding is added
 
-### Знахідку додають до каталогу
+The catalog entry includes a photo, description, and finding location. Publishing permissions and pre-publication verification still need to be defined.
 
-Щоб учні могли знайти річ, у каталозі має бути опублікована інформація про неї, зокрема фотографія, опис і місце знахідки. Хто створює та публікує цей запис і як перевіряються відомості, ще потрібно визначити.
+## 7. Product value
 
-## 7. Цінність продукту для школи
+- Finding information is stored in one place instead of separate chats.
+- Users can search photos, descriptions, and item details.
+- A responsible person manages return requests.
+- Item status shows whether an item is available.
+- The catalog reduces the need to check school chats repeatedly.
 
-- Відомості про знахідки зберігаються в одному місці замість різних чатів і груп.
-- Учням доступні пошук і перегляд фотографій, описів та інших відомостей про річ.
-- Заявки на повернення опрацьовує відповідальна особа, яка організовує видачу.
-- Статус речі допомагає бачити, чи вона ще доступна.
-- Каталог зменшує потребу постійно перевіряти шкільні чати.
+## 8. Project boundaries
 
-## 8. Межі проєкту
+Included in the current concept:
 
-### Входить до поточної концепції
+- A web catalog for one school
+- Search and category browsing
+- Photos and item details
+- Return requests
+- Coordinator verification
+- Available and returned statuses
 
-- вебплатформа FindBack для використання в одній школі;
-- централізований каталог опублікованих знахідок;
-- перегляд фотографій, описів та відомостей про речі;
-- пошук за назвою чи ключовими словами та перегляд за категоріями;
-- подання заявки на повернення;
-- перевірка заявки відповідальною особою й організація видачі;
-- відображення статусу речі.
+Excluded from the current concept:
 
-### Не входить до визначеної поточної концепції
+- AI matching
+- Photo search
+- Automatic matches
+- QR codes
+- Usage statistics
 
-- **FindBack AI Match** — окремий варіант із пошуком схожих предметів за допомогою ШІ; його не обрано для першої версії.
-- **FindBack Community** — соціальна платформа зі стрічкою, коментарями та реакціями; її не обрано для першої версії.
-- AI-пошук, пошук за фотографією, автоматичні збіги, QR-коди та статистика. Вони зазначені як можливі майбутні можливості, але їхній статус і черговість не погоджені.
+Owner identity verification, moderation, access control, personal data handling, and handover procedures must be defined separately.
 
-Платформа описана як засіб обліку та пошуку опублікованих знахідок. Вимоги до перевірки особи власника, модерації, доступу, персональних даних і конкретного процесу видачі потрібно визначати окремо; цей документ не встановлює для них нових правил.
+## 9. Open questions
 
-## 9. Майбутній напрям розвитку
-
-Серед можливих напрямів, згаданих в описі проблеми, — пошук за текстовим описом або фотографією, автоматичні сповіщення про схожі знахідки, QR-коди та перегляд статистики знайдених і повернутих речей. Це можливості для подальшого розгляду, а не підтверджені вимоги чи зобов’язання продукту.
-
-## Відкриті питання
-
-- Хто створює та публікує записи про знахідки, і хто перевіряє їх перед публікацією?
-- Які конкретні дії в платформі виконують учителі й адміністрація?
-- Які правила перевірки заявки та організації видачі має застосовувати відповідальна особа?
-- Які з можливих майбутніх можливостей варто включити до плану розвитку та в якій послідовності?
+- Who creates and publishes findings?
+- Who verifies entries before publication?
+- What actions may teachers and administrators perform?
+- What rules govern request verification and handover?
+- Which future capabilities should be prioritized?
